@@ -21,7 +21,7 @@
 * [[Persistence]]
 * [[Best Practices]]
 
-## リファレンス
+## リファレンス (外部リンク)
 
 * [Application](https://probot.github.io/api/latest/classes/application.html)
 * [context](https://probot.github.io/api/latest/classes/context.html)
