@@ -73,21 +73,20 @@ npm install
 1. `.env.example`を`.env`という名前に変更して，あなたのローカルマシン上にコピーしてください．
 1. [smee.io](https://smee.io) を開き，**"Start a new channel"**をクリックしてください． Webhook Proxy URLが生成されます．（例：`https://smee.io/XXXXXXXXXXXXXXX`）`.env`に記述されている`WEBHOOK_PROXY_URL`を直前にsmee.ioで生成したWebhook Proxy URLに設定（置換）してください．
 1. [Register new GitHub App](https://github.com/settings/apps/new) にアクセスして以下の設定でGitHub Appを作成します．:
-
-- **GitHub App name**：任意のGitHub Appの名前を記述してください．
-- **Homepage URL**：`http://localhost:1410`
-- **User authorization callback URL**：`http://localhost:1410/auth.callback`
-- **Webhook URL**：前の手順にもある `WEBHOOK_PROXY_URL`を使用してください．
-- **Webhook Secret:** ：`development` と記述してください．（注：GitHubではオプションとなっていますが，最適なセキュリティ設定のために，Probotでは，これを設定してください．）．
-- **Permissions**：基本は全てを `Read & write` にすることを推奨します．アプリにアクセスさせたいデータを選択することができます．（注：Issuesのみを読み，書くようなアプリを作成する場合はIssuesのみを `Read & write` にします．）
-- **Subscribe to events**：基本は全てをチェックすることを推奨します．購読したいイベントを選択することができます．基本は上記**Permissions**と似たようなものと思ってもらって良いです．（例：Label の生成，編集，削除など）
-- **Where can this GitHub App be installed?**：公開時は `Any account` である必要がある．
+    - **GitHub App name**：任意のGitHub Appの名前を記述してください．
+    - **Homepage URL**：`http://localhost:1410`
+    - **User authorization callback URL**：`http://localhost:1410/auth.callback`
+    - **Webhook URL**：前の手順にもある `WEBHOOK_PROXY_URL`を使用してください．
+    - **Webhook Secret:** ：`development` と記述してください．（注：GitHubではオプションとなっていますが，最適なセキュリティ設定のために，Probotでは，これを設定してください．）．
+    - **Permissions**：基本は全てを `Read & write` にすることを推奨します．アプリにアクセスさせたいデータを選択することができます．（注：Issuesのみを読み，書くようなアプリを作成する場合はIssuesのみを `Read & write` にします．）
+    - **Subscribe to events**：基本は全てをチェックすることを推奨します．購読したいイベントを選択することができます．基本は上記**Permissions**と似たようなものと思ってもらって良いです．（例：Label の生成，編集，削除など）
+    - **Where can this GitHub App be installed?**：公開時は `Any account` である必要がある．
 
 1. 秘密鍵（private key）をダウンロードし，あなたのプロジェクトのルートディレクトリに移動させます．プロジェクトのルートにある限り，Probotはファイル名に関係なく自動的にファイルを探します．
 1. `.env`を編集し，作成したアプリのIDに`APP_ID`を設定します．
 
 App IDは，アプリ設定ページで以下のように記述されています．
-![app-settig](https://user-images.githubusercontent.com/5713670/42248717-f6bf4f10-7edb-11e8-8dd5-387181c771bc.png)
+![app-settig](images/private-key.png)
 
 ## リポジトリにアプリをインストール
 
