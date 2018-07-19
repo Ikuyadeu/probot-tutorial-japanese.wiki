@@ -16,7 +16,7 @@ Probotを利用することで，通常GitHub Appsを構築する際に必要と
 まず，公式ドキュメントではJavaScriptでの実装方法を説明していますが，本ドキュメントではTypeScriptを利用します．
 理由として
 
-* ここ３ヶ月でProbotがTypeScriptに移行しつつある
+* ここ３ヶ月でProbotがJavaScriptからTypeScriptに移行し，今後TypeScriptでの開発が主になりそう
 * JavaScriptと比較してバグを実行前に見つけやすい
 
 ためです

@@ -124,3 +124,5 @@ Yay, the plugin was loaded!
 
 1. 常に `$ npm install`を実行させておきます．そして，`package.json`を変更した場合はサーバを再起動してください．
 1. 冗長なロギングを有効にするには，次のコマンドを実行してサーバを起動します． `$ LOG_LEVEL = trace npm start`
+
+次の[[Webhooks]]ではGitHub Webhooksを使ったGitHubのイベントを取得します．
