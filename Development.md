@@ -72,7 +72,7 @@ npm install
 
 1. `.env.example`を` .env`という名前に変更して，あなたのローカルマシン上にコピーしてください．
 1. [smee.io](https://smee.io) を開き，**"Start a new channel"**をクリックしてください． Webhook Proxy URLが生成されます．（例：`https://smee.io/XXXXXXXXXXXXXXX`）`.env`に記述されている`WEBHOOK_PROXY_URL`を直前にsmee.ioで生成したWebhook Proxy URLに設定（置換）してください．
-1. [Create a new GitHub App](https://github.com/settings/apps/new) にアクセスして以下の設定でGitHub Appを作成します．:
+1. [Register new GitHub App](https://github.com/settings/apps/new) にアクセスして以下の設定でGitHub Appを作成します．:
 
 	- **GitHub App name**：任意のGitHub Appの名前を記述してください．
 	- **Homepage URL**：`http://localhost:1410`
