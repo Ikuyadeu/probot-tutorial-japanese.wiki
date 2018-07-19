@@ -1,6 +1,6 @@
 # イントロダクション
 
-この内容は[Probotの公式ドキュメント](https://probot.github.io/docs/)をもとに日本語に改変したものです．
+この内容は[Probotの公式ドキュメント](https://probot.github.io/docs/)(Ⓒ Probot 2017)をもとに日本語に改変したものです．[ライセンス](https://github.com/probot/probot.github.io/blob/master/LICENSE)
 
 ## はじめに
 

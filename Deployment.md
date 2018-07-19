@@ -25,7 +25,7 @@
 
 2. アプリから秘密鍵をダウンロードしてください．
 
-2. アプリページの左上にある**Install**ボタンをクリックしてください． これにより，リポジトリの全部または一部にアプリケーションをインストールするオプションが提供されます．
+3. アプリページの左上にある**Install**ボタンをクリックしてください． これにより，リポジトリの全部または一部にアプリケーションをインストールするオプションが提供されます．
 
 ## Deploy the app
 
@@ -39,27 +39,27 @@
 - `PRIVATE_KEY`: アプリの作成後にダウンロードした秘密鍵の内容．もしくは...
 - `PRIVATE_KEY_PATH`: 秘密鍵ファイルのパス．
 
-（注：`PRIVATE_KEY`は` PRIVATE_KEY_PATH`よりも優先されます．）
+（注：`PRIVATE_KEY`は`PRIVATE_KEY_PATH`よりも優先されます．）
 
 ### Glitch
 
 Glitchを使用すると，nodeアプリケーションを無料でホストし，ブラウザで直接編集することができます． 実験や単純なアプリの公開では十分です．
 
 1. [Glitch上で新しいアプリの作成](https://glitch.com/edit/#!/new-project)．
-3. 右上にあるアプリケーション名をクリックし，詳細オプションを押してから「Import from GitHub」をクリックします．（このオプションを有効にするには，GitHubアカウントでログインする必要があります．）そして，インポートする完全なリポジトリ名を入力します．例えば [welcome app](https://github.com/behaviorbot/new-issue-welcome)の場合は，`behaviorbot/new-issue-welcome`となります．`new-issue-welcome`アプリは自分のアプリを使い始めるための素晴らしいテンプレートです！
+2. 右上にあるアプリケーション名をクリックし，詳細オプションを押してから「Import from GitHub」をクリックします．（このオプションを有効にするには，GitHubアカウントでログインする必要があります．）そして，インポートする完全なリポジトリ名を入力します．例えば [welcome app](https://github.com/behaviorbot/new-issue-welcome)の場合は，`behaviorbot/new-issue-welcome`となります．`new-issue-welcome`アプリは自分のアプリを使い始めるための素晴らしいテンプレートです！
 3. Next open the `.env` file and replace its content with
 4. 次に， `.env`ファイルを開き，その内容の，
 
-   ```
+   ```env
    APP_ID=<your app id>
    WEBHOOK_SECRET=<your app secret>
    PRIVATE_KEY_PATH=.data/private-key.pem
    NODE_ENV=production
    ```
 
-	2つの` <...> `（your app id，your app secret）プレースホルダーをあなたのアプリの値に置換します．ちなみに，`.env`ファイルは，他の人がアクセス，見ることはできません．
+   2つの`<...>`（your app id，your app secret）プレースホルダーをあなたのアプリの値に置換します．ちなみに，`.env`ファイルは，他の人がアクセス，見ることはできません．
 
-5. `New File`ボタンを押して` .data/private-key.pem`と入力します． そこにGitHub Appの `private-key.pem`の内容を貼り付けて保存します． `.data`フォルダ内のファイルは，他の人が見ることもアクセスすることもできないため，秘密鍵は安全です．
+5. `New File`ボタンを押して `.data/private-key.pem`と入力します． そこにGitHub Appの `private-key.pem`の内容を貼り付けて保存します． `.data`フォルダ内のファイルは，他の人が見ることもアクセスすることもできないため，秘密鍵は安全です．
 6. これで，あなたのアプリはすでに起動しているはずです :thumbsup: ．上の `Show`ボタンを押してURLを`Webhook URL`の値として貼り付けます．貼り付けたばかりの`Webhook URL`の末尾から`/probot`を削除してください．
 
 Enjoy!
@@ -67,76 +67,81 @@ Enjoy!
 **ボーナス:**
 [glitch-deploy](https://github.com/gr2m/glitch-deploy)を使用して端末から直接，または[continuous deployment](https://github.com/gr2m/glitch-deploy#deploy-from-ci)としてアプリをデプロイできます．
 
-
 ### Heroku
 
 ProbotはHeroku上で[any other Node app](https://devcenter.heroku.com/articles/deploying-nodejs)のように動作します． [creating the GitHub App](#create-the-github-app)の後，：
 
-2. [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli)クライアントがインストールされていることを確認してください．
+1. [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli)クライアントがインストールされていることを確認してください．
 
 2. デプロイするアプリをクローンします．（例：`git clone https://github.com/probot/stale`）
 
-2. `heroku create`コマンドでHerokuアプリケーションを作成します：
+3. `heroku create`コマンドでHerokuアプリケーションを作成します：
 
         $ heroku create
         Creating arcane-lowlands-8408... done, stack is cedar
         http://arcane-lowlands-8408.herokuapp.com/ | git@heroku.com:arcane-lowlands-8408.git
         Git remote heroku added
 
-2. [app settings page](https://github.com/settings/apps)に戻って**Webhook URL**をデプロイされたURLに更新してください．（例：`http://arcane-lowlands-8408.herokuapp.com/`）
+4. [app settings page](https://github.com/settings/apps)に戻って**Webhook URL**をデプロイされたURLに更新してください．（例：`http://arcane-lowlands-8408.herokuapp.com/`）
 
-2. Herokuアプリケーションの設定， `APP_ID`と` WEBHOOK_SECRET`を置換し， `PRIVATE_KEY`のパスを設定します．：
+5. Herokuアプリケーションの設定， `APP_ID`と `WEBHOOK_SECRET`を置換し， `PRIVATE_KEY`のパスを設定します．：
 
         $ heroku config:set APP_ID=aaa \
             WEBHOOK_SECRET=bbb \
             PRIVATE_KEY="$(cat ~/Downloads/*.private-key.pem)"
 
-2. `git push`でherokuにアプリをデプロイする．：
+6. `git push`でherokuにアプリをデプロイする．：
 
+        ```sh
         $ git push heroku master
         ...
         -----> Node.js app detected
         ...
         -----> Launching... done
               http://arcane-lowlands-8408.herokuapp.com deployed to Heroku
+        ```
 
-1. アプリが起動している必要があります！アプリがwebhookデータを受信していることを確認するには，アプリのログを次のようにすることができます：
-   
+7. アプリが起動している必要があります！アプリがwebhookデータを受信していることを確認するには，アプリのログを次のようにすることができます：
 
-        $ heroku config:set LOG_LEVEL=trace
-        $ heroku logs --tail
+   ```sh
+   heroku config:set LOG_LEVEL=trace
+   heroku logs --tail
+   ```
 
 ### Now
 
 Zeit [Now](http://zeit.co/now)は，Probotアプリケーションを実行するための素晴らしいサービスです． [creating the GitHub App](#create-the-github-app)をした後，：
 
-2. `npm i -g now`でCLIをインストールしてください．
+1. `npm i -g now`でCLIをインストールしてください．
 
 2. デプロイするアプリをクローンします．
 3. （例：`git clone https://github.com/probot/stale`）
 
-2. 以下ように `now-start`スクリプトに` package.json`に追加してください．：
+4. 以下ように `now-start`スクリプトに `package.json`に追加してください．：
 
         "now-start": "PRIVATE_KEY=$(echo $PRIVATE_KEY_BASE64 | base64 -d) npm start"
 
-2. `APP_ID`と` WEBHOOK_SECRET`をそれらの変数の値に置き換え， `PRIVATE_KEY_BASE64`を設定するために`now`を実行してください．：
+5. `APP_ID`と `WEBHOOK_SECRET`をそれらの変数の値に置き換え， `PRIVATE_KEY_BASE64`を設定するために`now`を実行してください．：
 
         $ now -e APP_ID=aaa \
             -e WEBHOOK_SECRET=bbb \
             -e NODE_ENV=production \
             -e PRIVATE_KEY_BASE64="$(cat ~/Downloads/*.private-key.pem | base64)"
 
-	（注：詳細ログを取得するには `-e LOG_LEVEL = trace`，もしくは，`-e LOG_LEVEL=info`を追加してください．）
-	
-2. デプロイが開始されたら，[app settings page](https://github.com/settings/apps)に戻り，**Webhook URL**をデプロイメントのURLに更新します．（`now`はあなたのクリップボードにコピーされています．）
+    （注：詳細ログを取得するには `-e LOG_LEVEL = trace`，もしくは，`-e LOG_LEVEL=info`を追加してください．）
 
-2. あなたのアプリが起動している必要があります！ 長期間使用するには，アプリのエイリアスを作成します． エイリアスを作成した後，ダウンタイムなしで新しいデプロイURLに置換できます．
+6. デプロイが開始されたら，[app settings page](https://github.com/settings/apps)に戻り，**Webhook URL**をデプロイメントのURLに更新します．（`now`はあなたのクリップボードにコピーされています．）
 
+7. あなたのアプリが起動している必要があります！ 長期間使用するには，アプリのエイリアスを作成します． エイリアスを作成した後，ダウンタイムなしで新しいデプロイURLに置換できます．
+
+        ```sh
         $ now alias set https://your-generated-url.now.sh https://a-fancier-url.now.sh
+        ```
 
-2. webhooksに即座に対応するように，あなたのアプリを永久に稼動させておくこともできます．
-
+8. webhooksに即座に対応するように，あなたのアプリを永久に稼動させておくこともできます．
+        ```sh
         $ now scale https://a-fancier-url.now.sh 1
+        ```
 
 ## Share the app
 
