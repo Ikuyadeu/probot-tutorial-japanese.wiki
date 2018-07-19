@@ -27,3 +27,9 @@
 * [context](https://probot.github.io/api/latest/classes/context.html)
 * [context.github](http://octokit.github.io/rest.js/)
 * [Github Webhook Events](https://developer.github.com/webhooks/#events)
+
+## 更新予定
+
+* Hello Worldチュートリアルの追加
+* 全体の推敲
+* 発展項目は優先度低め
