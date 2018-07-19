@@ -1,5 +1,7 @@
 # イントロダクション
 
+この内容は[Probotの公式ドキュメント](https://probot.github.io/docs/)をもとに日本語に改変したものです．
+
 ## はじめに
 
 **Probotは，TypeScriptで記述されたGitHubb Appsのフレームワークです．**
@@ -10,8 +12,7 @@ Probotを利用することで，通常GitHub Appsを構築する際に必要と
 
 ## オリジナルドキュメントとの違い
 
-この内容は[Probotの公式ドキュメント](https://probot.github.io/docs/)をもとに日本語に改変したものです．
-まず，公式ドキュメントではJavaScriptでの実装方法を説明していますが，本ドキュメントではTypeScriptを利用します．
+公式ドキュメントではJavaScriptでの実装方法を説明していますが，本ドキュメントではTypeScriptを利用します．
 理由として
 
 * ここ３ヶ月でProbotがJavaScriptからTypeScriptに移行し，今後TypeScriptでの開発が主になりそう

@@ -8,36 +8,37 @@ Probotは[GitHub Apps](https://developer.github.com/apps/)を利用していま�
 
 ## REST API
 
-`context.github` is an instance of the [`@octokit/rest` Node.js module](https://github.com/octokit/rest.js), which wraps the [GitHub REST API](https://developer.github.com/v3/) and allows you to do almost anything programmatically that you can do through a web browser.
+`context.github`は[`@octokit/rest` Node.js module](https://github.com/octokit/rest.js)のインスタンスで，[GitHub REST API](https://developer.github.com/v3/)を利用できます．これらを利用することでブラウザ上でできるGitHubでの操作のほとんどを行うことができます．
 
-Here is an example of an autoresponder app that comments on opened issues:
+下記はissue作成に対して自動返信するアプリの例です:
 
 ```ts
 export = (app: Application) => {
   app.on("issues.opened", async (context) => {
-    // `context` extracts information from the event, which can be passed to
-    // GitHub API calls. This will return:
+    // `context`はGitHubAPIを通してイベントから除法を抽出します，
+    // 得られる情報は:
     //   {owner: 'yourname', repo: 'yourrepo', number: 123, body: 'Hello World!}
     const params = context.issue({body: "Hello World!"});
 
-    // Post a comment on the issue
+    // issueにコメントを投稿
     return context.github.issues.createComment(params).then(() => { return; });
   });
 };
 ```
 
-See the [full API docs](https://octokit.github.io/rest.js/) to see all the ways you can interact with GitHub. Some API endpoints are not available on GitHub Apps yet, so check [which ones are available](https://developer.github.com/v3/apps/available-endpoints/) first.
+[API docs](https://octokit.github.io/rest.js/) にGitHubと連携して行えることが記述されています．
+いくつかのendpointはまだGitHub Appsでは利用できません，[可能なendpoint](https://developer.github.com/v3/apps/available-endpoints/)を確認ください．
 
 ## GraphQL API
 
-> **Heads Up!** GraphQL support in Probot is currently a preview feature and this interface could change in a future releases without notice. [Let us know](https://github.com/probot/probot/issues/476) if you have any feedback or ideas to improve GraphQL support.
+> **注目!** GraphQLはProbotでお試し版としてProbotでサポートされています．もし改善アイディアがあれば[教えてください](https://github.com/probot/probot/issues/476)．
 
-Use `context.github.query` to make requests to the [GitHub GraphQL API](https://developer.github.com/v4/).
+`context.github.query`を使ってリクエストを[GitHub GraphQL API](https://developer.github.com/v4/)に送ってみましょう．
 
-Here is an example of the same autoresponder app from above that comments on opened issues, but this time with GraphQL:
+下記は同じくissue作成への自動返信アプリの例でGraphQLを利用しています．
 
 ```ts
-// GraphQL query to add a comment
+// GraphQLクエリによるコメント追加
 const addComment = `
   mutation comment($id: ID!, $body: String!) {
     addComment(input: {subjectId: $id, body: $body}) {
@@ -48,7 +49,7 @@ const addComment = `
 
 export = (app: Application) => {
   app.on("issues.opened", async (context) => {
-    // Post a comment on the issue
+    // コメントをissueに投稿
     context.github.query(addComment, {
       body: "Hello World",
       id: context.payload.issue.node_id,
@@ -57,24 +58,24 @@ export = (app: Application) => {
 };
 ```
 
-Check out the [GitHub GraphQL API docs](https://developer.github.com/v4/) to learn more.
+[GitHub GraphQL API docs](https://developer.github.com/v4/)に更に詳しく書いてあります
 
-## Unauthenticated Events
+## 認証されていないイベント
 
-When [receiving webhook events](./webhooks.md), `context.github` is _usually_ an authenticated client, but there are a few events that are exceptions:
+[Webhookイベントの受け取り]([[Webhooks]])では `context.github` は *普通* 認証されたクライアントです, ただし例外もあります:
 
 - [`installation.deleted`](https://developer.github.com/v3/activity/events/types/#installationevent) - The installation was _just_ deleted, so we can't authenticate as the installation.
 
 - [`marketplace_purchase`](https://developer.github.com/v3/activity/events/types/#marketplacepurchaseevent) - The purchase happens before the app is installed on an account.
 
-For these events, `context.github` will be [authenticated as the GitHub App](https://developer.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) instead of as a specific installation.
+`context.github`でサポートされたイベントは [authenticated as the GitHub App](https://developer.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)を参照ください
 
 ## GitHub Enterprise
 
-If you want to run a Probot App against a GitHub Enterprise instance, you'll need to create and set the `GHE_HOST` environment variable inside of the `.env` file.
+GitHub EnterpriseでProbotを利用したい場合は，`.env`ファイルの環境変数`GHE_HOST`を下記のように設定してください．
 
 ```env
 GHE_HOST=fake.github-enterprise.com
 ```
 
-> GitHub Apps are enabled in GitHub Enterprise 2.12 as an [early access technical preview](https://developer.github.com/enterprise/2.12/apps/) but are generally available in GitHub Enterprise 2.13 and above.
+> GitHub AppsはGitHub Enterprise 2.12 の [early access technical preview](https://developer.github.com/enterprise/2.12/apps/)で利用可能です．GitHub Enterprise 2.13では完全に利用可能です．
