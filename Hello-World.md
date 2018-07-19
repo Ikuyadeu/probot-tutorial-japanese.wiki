@@ -47,5 +47,4 @@ export = (app: Application) => {
 
 次の[[Development]]では実際にアプリケーションを作成してみます．
 
-
 もし何を実装すればわからないときは[アイディアリスト](https://github.com/probot/ideas/issues)を見てみましょう！
