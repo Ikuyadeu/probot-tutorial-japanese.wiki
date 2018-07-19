@@ -81,12 +81,11 @@ npm install
     - **Permissions**：基本は全てを `Read & write` にすることを推奨します．アプリにアクセスさせたいデータを選択することができます．（注：Issuesのみを読み，書くようなアプリを作成する場合はIssuesのみを `Read & write` にします．）
     - **Subscribe to events**：基本は全てをチェックすることを推奨します．購読したいイベントを選択することができます．基本は上記**Permissions**と似たようなものと思ってもらって良いです．（例：Label の生成，編集，削除など）
     - **Where can this GitHub App be installed?**：公開時は `Any account` である必要がある．
-
-1. 秘密鍵（private key）をダウンロードし，あなたのプロジェクトのルートディレクトリに移動させます．プロジェクトのルートにある限り，Probotはファイル名に関係なく自動的にファイルを探します．
+1. 秘密鍵（private key）をダウンロードし，あなたのプロジェクトのルートディレクトリに移動させます．プロジェクトのルートにある限り，Probotはファイル名に関係なく自動的にファイルを探します．![private-key](images/private-key.png)
 1. `.env`を編集し，作成したアプリのIDに`APP_ID`を設定します．
 
 App IDは，アプリ設定ページで以下のように記述されています．
-![app-settig](images/private-key.png)
+![app-settig](https://user-images.githubusercontent.com/5713670/42248717-f6bf4f10-7edb-11e8-8dd5-387181c771bc.png)
 
 ## リポジトリにアプリをインストール
 
