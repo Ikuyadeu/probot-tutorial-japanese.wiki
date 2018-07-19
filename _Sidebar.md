@@ -8,7 +8,7 @@
 * [[Webhooks]]: GitHubからのイベント取得
 * [[GitHub API]]: GitHub APIの利用方法
 
-## 発展j
+## 発展
 
 * [[Deployment]]
 

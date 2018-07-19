@@ -24,10 +24,9 @@ export = (app: Application) => {
 };
 ```
 
-`context`はイベントに関するすべての情報とイベントに応答するための要素を含んでいます．`context.github`は認証されたGitHubクライアントで[make API calls]([[GitHub Api]])
-The `context` passed to the event handler includes everything about the event that was triggered, as well as some helpful properties for doing something useful in response to the event. `context.github` is an authenticated GitHub client that can be used to [make API calls](./github-api.md), and allows you to do almost anything programmatically that you can do through a web browser on GitHub.
+`context`はイベントに関するすべての情報とイベントに応答するための要素を含んでいます．`context.github`はGitHubクライアントで[API呼び出しの作成]([[GitHub Api]])に利用することができます．これを利用することでブラウザを通してGitHubでできる動作のほとんどをProbotで行えます．
 
-Here is an example of an autoresponder app that comments on opened issues:
+下の例はissueに自動的にコメントを返信する例です:
 
 ```ts
 export = (app: Application) => {
@@ -43,8 +42,10 @@ export = (app: Application) => {
 };
 ```
 
-To get started, you can use the instructions for [Developing an App](https://probot.github.io/docs/development/) or remix this 'Hello World' project on Glitch:
-
+下はJavaScriptで実装，デプロイしたバージョンです．
 [![Remix on Glitch](https://cdn.glitch.com/2703baf2-b643-4da7-ab91-7ee2a2d00b5b%2Fremix-button.svg)](https://glitch.com/edit/#!/remix/probot-hello-world)
 
-Don't know what to build? Browse the [
+次の[[Development]]では実際にアプリケーションを作成してみます．
+
+
+もし何を実装すればわからないときは[アイディアリスト](https://github.com/probot/ideas/issues)を見てみましょう！
