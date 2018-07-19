@@ -1,4 +1,6 @@
-**初級**
+# 目次
+
+## 初級
 
 * [[Home]]: Probotの概要
 * [[Hello World]] Probotでの基本的な文法
@@ -6,11 +8,11 @@
 * [[Webhooks]]: GitHubからのイベント取得
 * [[GitHub API]]: GitHub APIの利用方法
 
-**発展**
+## 発展j
 
-作成中
+* [[Deployment]]
 
-**リファレンス**
+## リファレンス
 
 * [Application](https://probot.github.io/api/latest/classes/application.html)
 * [context](https://probot.github.io/api/latest/classes/context.html)

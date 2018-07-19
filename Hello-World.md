@@ -1,6 +1,9 @@
 # Hello World
 
-Probotアプリは[Node.js module](https://nodejs.org/api/modules.html)の一つであり関数を記述します:
+最初に作るアプリケーションは「Hello World」を表示するプログラムにしましょう．具体的にはコメントで「Hello, World!」という文字列を表示するだけの単純なアプリケーションを，開発環境と本番環境でそれぞれ作成します．
+
+Probotアプリは[Node.js module](https://nodejs.org/api/modules.html)の一つであり関数を記述することによって動作します:
+最初に作成される`index.ts`ソースコードは以下のようなものです．
 
 ```ts
 export = (app: Application) => {
@@ -10,7 +13,7 @@ export = (app: Application) => {
 
 `app` は[`Application`](https://probot.github.io/api/latest/classes/application.html)のパラメータであり，GitHubへのアクセスを行うことができます.
 
-`app.on`は[GitHubによるwebhookイベントの受け取り](./webhooks.md)を行います, which will notify you when anything interesting happens on GitHub that your app wants to know about.
+`app.on`は[GitHubによるwebhookイベントの受け取り](./webhooks.md)を行います,`app.on`はGitHubじょうで起きたイベントを取得することができます．今回はGitHub上でissueが作成されたときのイベントである`issues.opened`を取得しています．
 
 ```ts
 export = (app: Application) => {
@@ -21,6 +24,7 @@ export = (app: Application) => {
 };
 ```
 
+`context`はイベントに関するすべての情報とイベントに応答するための要素を含んでいます．`context.github`は認証されたGitHubクライアントで[make API calls]([[GitHub Api]])
 The `context` passed to the event handler includes everything about the event that was triggered, as well as some helpful properties for doing something useful in response to the event. `context.github` is an authenticated GitHub client that can be used to [make API calls](./github-api.md), and allows you to do almost anything programmatically that you can do through a web browser on GitHub.
 
 Here is an example of an autoresponder app that comments on opened issues:
