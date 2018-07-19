@@ -70,34 +70,34 @@ npm install
 
 アプリケーションを実行するためには，ローカルマシンにwebhooksを配信するようにGitHub Appを設定する必要があります．
 
-1. `.env.example`を` .env`という名前に変更して，あなたのローカルマシン上にコピーしてください．
+1. `.env.example`を`.env`という名前に変更して，あなたのローカルマシン上にコピーしてください．
 1. [smee.io](https://smee.io) を開き，**"Start a new channel"**をクリックしてください． Webhook Proxy URLが生成されます．（例：`https://smee.io/XXXXXXXXXXXXXXX`）`.env`に記述されている`WEBHOOK_PROXY_URL`を直前にsmee.ioで生成したWebhook Proxy URLに設定（置換）してください．
 1. [Register new GitHub App](https://github.com/settings/apps/new) にアクセスして以下の設定でGitHub Appを作成します．:
 
-	- **GitHub App name**：任意のGitHub Appの名前を記述してください．
-	- **Homepage URL**：`http://localhost:1410`
-	- **User authorization callback URL**：`http://localhost:1410/auth.callback`
-	- **Webhook URL**：前の手順にもある `WEBHOOK_PROXY_URL`を使用してください．
-	- **Webhook Secret:** ：`development` と記述してください．（注：GitHubではオプションとなっていますが，最適なセキュリティ設定のために，Probotでは，これを設定してください．）．
-	- **Permissions**：基本は全てを` Read & write` にすることを推奨します．アプリにアクセスさせたいデータを選択することができます．（注：Issuesのみを読み，書くようなアプリを作成する場合はIssuesのみを` Read & write`にします．）
-	- **Subscribe to events**：基本は全てをチェックすることを推奨します．購読したいイベントを選択することができます．基本は上記**Permissions**と似たようなものと思ってもらって良いです．（例：Label の生成，編集，削除など）
-	- **Where can this GitHub App be installed?**：公開時は` Any account` である必要がある．
+- **GitHub App name**：任意のGitHub Appの名前を記述してください．
+- **Homepage URL**：`http://localhost:1410`
+- **User authorization callback URL**：`http://localhost:1410/auth.callback`
+- **Webhook URL**：前の手順にもある `WEBHOOK_PROXY_URL`を使用してください．
+- **Webhook Secret:** ：`development` と記述してください．（注：GitHubではオプションとなっていますが，最適なセキュリティ設定のために，Probotでは，これを設定してください．）．
+- **Permissions**：基本は全てを `Read & write` にすることを推奨します．アプリにアクセスさせたいデータを選択することができます．（注：Issuesのみを読み，書くようなアプリを作成する場合はIssuesのみを `Read & write` にします．）
+- **Subscribe to events**：基本は全てをチェックすることを推奨します．購読したいイベントを選択することができます．基本は上記**Permissions**と似たようなものと思ってもらって良いです．（例：Label の生成，編集，削除など）
+- **Where can this GitHub App be installed?**：公開時は `Any account` である必要がある．
 
 1. 秘密鍵（private key）をダウンロードし，あなたのプロジェクトのルートディレクトリに移動させます．プロジェクトのルートにある限り，Probotはファイル名に関係なく自動的にファイルを探します．
-1. `.env`を編集し，作成したアプリのIDに` APP_ID`を設定します． 
+1. `.env`を編集し，作成したアプリのIDに`APP_ID`を設定します．
+
 App IDは，アプリ設定ページで以下のように記述されています．
-<img width="1048" alt="screen shot 2017-08-20 at 8 31 31 am" src="https://user-images.githubusercontent.com/5713670/42248717-f6bf4f10-7edb-11e8-8dd5-387181c771bc.png">
+![app-settig](https://user-images.githubusercontent.com/5713670/42248717-f6bf4f10-7edb-11e8-8dd5-387181c771bc.png)
 
 ## リポジトリにアプリをインストール
 
-テストリポジトリを作成し，アプリの設定ページで"Install"ボタンをクリックしてアプリをインストールします． 
-（例：`https：// github.com / apps / your-app`）
+テストリポジトリを作成し，アプリの設定ページで"Install"ボタンをクリックしてアプリをインストールします．（例：`https：// github.com / apps / your-app`）
 
 ## アプリをローカルで実行
 
 これでローカルマシン上でアプリケーションを実行する準備が整いました． `$ npm run dev`を実行してサーバを起動します：
 
-```
+```sh
 $ npm run dev
 
 > my-app@1.0.0 dev /Users/z/Desktop/foo
@@ -117,10 +117,10 @@ Yay, the plugin was loaded!
 
 `dev`スクリプトは[nodemon](https://github.com/remy/nodemon#nodemon)を使ってあなたのアプリケーションを起動します．これはあなたのローカル開発環境のファイルの変更を監視し，サーバを自動的に再起動します．
 
-**その他の利用可能なスクリプト** 
+### その他の利用可能なスクリプト
 
-* `$ npm start`はファイルを見ずにアプリを起動します．
-* `$ npm run lint`を実行すると，[standard](https://www.npmjs.com/package/standard)を使ってコードをlintすることができます．
+- `$ npm start`はファイルを見ずにアプリを起動します．
+- `$ npm run lint`を実行すると，[standard](https://www.npmjs.com/package/standard)を使ってコードをlintすることができます．
 
 ## デバッグ
 
