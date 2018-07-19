@@ -55,14 +55,14 @@ Installing Node dependencies!
 Done! Enjoy building your Probot app!
 ```
 
-```md
-もしここで`npm ERR! cb() never called!`が出力された場合は
+>もしここで`npm ERR! cb() never called!`が出力された場合は
 
+```sh
 cd my-first-app
 npm install
-
-を実行してみてください
 ```
+
+>を実行してみてください
 
 ここで重要なファイルは`src/index.ts`と`package.json`です．`src/index.ts`にはProbotアプリケーションのコードを記述します．`package.json`には利用する外部のパッケージやモジュールを記述します([詳しい記述サイト](https://qiita.com/dondoko-susumu/items/cf252bd6494412ed7847))．
 
