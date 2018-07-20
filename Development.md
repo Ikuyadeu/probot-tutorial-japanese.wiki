@@ -96,7 +96,8 @@ App IDは，アプリ設定ページで以下のように記述されていま�
 これでローカルマシン上でアプリケーションを実行する準備が整いました． `$ npm run dev`を実行してサーバを起動します：
 
 ```sh
-$ npm run dev
+$ npm run build # アプリをコンパイル
+$ npm run dev # アプリを実行
 
 > my-app@1.0.0 dev /Users/z/Desktop/foo
 > nodemon --exec "npm start"
@@ -114,6 +115,13 @@ Yay, the plugin was loaded!
 ```
 
 `dev`スクリプトは[nodemon](https://github.com/remy/nodemon#nodemon)を使ってあなたのアプリケーションを起動します．これはあなたのローカル開発環境のファイルの変更を監視し，サーバを自動的に再起動します．
+もし，`nodemon`が実行できない場合は
+
+```sh
+npm install -g nodemon
+```
+
+でインストールしてください
 
 ### その他の利用可能なスクリプト
 
