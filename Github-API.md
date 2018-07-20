@@ -21,7 +21,7 @@ export = (app: Application) => {
     const params = context.issue({body: "Hello World!"});
 
     // issueにコメントを投稿
-    return context.github.issues.createComment(params).then(() => { return; });
+    context.github.issues.createComment(params);
   });
 };
 ```
@@ -62,7 +62,7 @@ export = (app: Application) => {
 
 ## 認証されていないイベント
 
-[Webhookイベントの受け取り]([[Webhooks]])では `context.github` は *普通* 認証されたクライアントです, ただし例外もあります:
+[Webhookイベントの受け取り]([[Webhooks]])では `context.github` は *通常* 認証されたクライアントです, ただし *例外* もあります:
 
 - [`installation.deleted`](https://developer.github.com/v3/activity/events/types/#installationevent) - The installation was _just_ deleted, so we can't authenticate as the installation.
 

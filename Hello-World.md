@@ -17,7 +17,7 @@ export = (app: Application) => {
 
 ```ts
 export = (app: Application) => {
-  app.on("issues.opened", async (context) => {
+  app.on("issues.opened", async (context: Context) => {
     // 新しいissueが開かれたときの動作
     app.log(context.payload);
   });
@@ -30,14 +30,14 @@ export = (app: Application) => {
 
 ```ts
 export = (app: Application) => {
-  app.on("issues.opened", async (context) => {
+  app.on("issues.opened", async (context: Context) => {
     // `context`はGitHubAPIからイベントの情報を抽出します
     // GitHub API calls.からは以下のような情報が得られます:
     //   {owner: 'yourname', repo: 'yourrepo', number: 123, body: 'Hello World!}
     const params = context.issue({body: "Hello World!"});
 
     // issueにコメントを投稿
-    return context.github.issues.createComment(params).then(() => { return; });
+    context.github.issues.createComment(params);
   });
 };
 ```
