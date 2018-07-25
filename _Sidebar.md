@@ -3,8 +3,10 @@
 ## 初級
 
 * [[Home]]: Probotの概要
-* [[Hello World]] Probotでの基本的な文法
-* [[Development]] Probotの開発チュートリアル
+* [[Prerequisites]]: 事前知識
+* [[Develop Environment]]: 開発環境
+* [[Hello World]]: Probotでの基本的な文法
+* [[Development]]: Probotの開発チュートリアル
 * [[Webhooks]]: GitHubからのイベント取得
 * [[GitHub API]]: GitHub APIの利用方法
 
