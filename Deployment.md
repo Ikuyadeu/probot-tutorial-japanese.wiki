@@ -92,14 +92,12 @@ ProbotはHeroku上で[any other Node app](https://devcenter.heroku.com/articles/
 
 6. `git push`でherokuにアプリをデプロイする．：
 
-        ```sh
         $ git push heroku master
         ...
         -----> Node.js app detected
         ...
         -----> Launching... done
-              http://arcane-lowlands-8408.herokuapp.com deployed to Heroku
-        ```
+                http://arcane-lowlands-8408.herokuapp.com deployed to Heroku
 
 7. アプリが起動している必要があります！アプリがwebhookデータを受信していることを確認するには，アプリのログを次のようにすることができます：
 
@@ -134,14 +132,11 @@ Zeit [Now](http://zeit.co/now)は，Probotアプリケーションを実行す�
 
 7. あなたのアプリが起動している必要があります！ 長期間使用するには，アプリのエイリアスを作成します． エイリアスを作成した後，ダウンタイムなしで新しいデプロイURLに置換できます．
 
-        ```sh
-        $ now alias set https://your-generated-url.now.sh https://a-fancier-url.now.sh
-        ```
+        now alias set https://your-generated-url.now.sh https://a-fancier-url.now.sh
 
 8. webhooksに即座に対応するように，あなたのアプリを永久に稼動させておくこともできます．
-        ```sh
-        $ now scale https://a-fancier-url.now.sh 1
-        ```
+
+        now scale https://a-fancier-url.now.sh 1
 
 ## Share the app
 
