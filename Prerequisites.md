@@ -1,3 +1,3 @@
-# ボットとは
+# GitHub Appsとは
 
-## GitHub Apps
+「もしGitHubであんなことができたらなぁ．．．」と考えたことはありませんか？GitHub Appsを利用すれば多くの機能をGitHubに追加できます．GitHub Appsはorganizationやユーザーアカウント，またそれらが管理するリポジトリに直接インストールできます．GitHub appsはGitHubでの主役であり，ProbotはGitHub Appsを作成するためのフレームワークです．
