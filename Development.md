@@ -113,7 +113,9 @@ Yay, the plugin was loaded!
 npm install -g nodemon
 ```
 
-でインストールしてください
+でインストールしてください．
+また`npm run dev`に失敗した場合は
+`npm run rebuild`を実行することで成功することがあります．
 
 ### その他の利用可能なスクリプト
 
