@@ -2,7 +2,7 @@
 
 最初に作るアプリケーションは「Hello World」を表示するプログラムにしましょう．具体的にはコメントで「Hello, World!」という文字列を表示するだけの単純なアプリケーションを，開発環境と本番環境でそれぞれ作成します．
 
-Probotアプリは[Node.js module](https://nodejs.org/api/modules.html)の一つであり関数を記述することによって動作します:
+Probotアプリは[Node.js module](https://nodejs.org/api/modules.html)の一つであり関数を記述することによって動作します．
 最初に作成される`index.ts`ソースコードは以下のようなものです．
 
 ```ts
@@ -13,7 +13,7 @@ export = (app: Application) => {
 
 `app` は[`Application`](https://probot.github.io/api/latest/classes/application.html)のパラメータであり，GitHubへのアクセスを行うことができます.
 
-`app.on`は[GitHubによるwebhookイベントの受け取り](./webhooks.md)を行います,`app.on`はGitHubじょうで起きたイベントを取得することができます．今回はGitHub上でissueが作成されたときのイベントである`issues.opened`を取得しています．
+`app.on`は[GitHubによるwebhookイベントの受け取り](./webhooks.md)を行います,`app.on`はGitHub上で起きたイベントを取得することができます．今回はGitHub上でissueが作成されたときのイベントである`issues.opened`を取得しています．
 
 ```ts
 export = (app: Application) => {
