@@ -1,6 +1,6 @@
 # Webhooksの受け取り
 
-[GitHub webhooks](https://developer.github.com/webhooks/)はGitHubで行われるイベント(プッシュ，issueやpull requestの作成・編集・終了・マージ，コメントの投稿)によって起動することができます．
+[GitHub webhooks](https://developer.github.com/webhooks/)はGitHubで行われるイベント(プッシュ，issueやpull requestの作成・編集・終了・マージ，コメントの投稿など)によって起動することができます．
 
 `app.on`を利用することでこれらのGitHub webhookイベントを受け取ることができます:
 
