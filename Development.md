@@ -56,6 +56,15 @@ npm install
 
 >を実行してみてください
 
+できあがったソースコードは
+
+```sh
+cd my-first-app
+code .
+```
+
+で確認することができます．
+
 ここで重要なファイルは`src/index.ts`と`package.json`です．`src/index.ts`にはProbotアプリケーションのコードを記述します．`package.json`には利用する外部のパッケージやモジュールを記述します([詳しい記述サイト](https://qiita.com/dondoko-susumu/items/cf252bd6494412ed7847))．
 
 ## GitHub Appの設定
