@@ -13,7 +13,7 @@ cd Probot    # Probotディレクトリに移動
 ```
 
 ```sh
-npm init probot-app --typescript my-first-app
+npx create-probot-app --typescript my-first-app
 ```
 
 実行後にでてくる下記の質問には自由に答えてください (あとで変更できます)．
