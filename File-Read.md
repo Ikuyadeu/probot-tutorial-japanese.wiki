@@ -16,6 +16,10 @@ import fs = require("fs-extra");
   }
 ```
 
+```
+  app.on("issues.opened", reply_from_bot_repo);
+```
+
 `package.json`
 
 ライブラリ`fs-extra`を利用するために，依存関係を管理する`dependencies`, `devDependencies`項目を以下のように編集してください．
@@ -67,4 +71,8 @@ GitHub上のファイル読み込み
     const params = context.issue({body: template});
     context.github.issues.createComment(params);
   }
+```
+
+```ts
+app.on("issues.opened", open_readme);
 ```
