@@ -9,6 +9,7 @@
 * [[Development]]: Probotの開発チュートリアル
 * [[Webhooks]]: GitHubからのイベント取得
 * [[File Read]]: ファイルの読み込み方法
+* [[Issue, Pull Request, User Info]]: GitHub情報の取得方法
 * [[GitHub API]]: GitHub APIの利用方法
 
 ## 発展
