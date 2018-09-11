@@ -28,12 +28,16 @@ import fs = require("fs-extra");
   },
   "devDependencies": {
     "@types/fs-extra": "^5.0.4",
-    "@types/node": "^10.5.5",
-    "jest": "^22.4.3",
+    "@types/jest": "^23.1.5",
+    "@types/node": "^10.5.2",
+    "eslint-plugin-typescript": "^0.12.0",
+    "jest": "^23.4.0",
     "nodemon": "^1.17.2",
     "smee-client": "^1.0.2",
     "standard": "^10.0.3",
-    "typescript": "^2.9.2"
+    "ts-jest": "^23.0.0",
+    "typescript": "^2.9.2",
+    "typescript-eslint-parser": "^18.0.0"
   },
 ```
 
