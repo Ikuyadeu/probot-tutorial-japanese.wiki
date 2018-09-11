@@ -9,15 +9,12 @@ import fs = require("fs-extra");
 他の関数と同様
 
 ```ts
+  app.on("issues.opened", reply_from_bot_repo);
   async function reply_from_bot_repo(context: Context) {
     const reply = fs.readFileSync("ISSUE_REPLY_TEMPLATE.md", "utf8");
     const params = context.issue({body: reply});
     context.github.issues.createComment(params);
   }
-```
-
-```
-  app.on("issues.opened", reply_from_bot_repo);
 ```
 
 `package.json`
@@ -64,6 +61,7 @@ GitHub上のファイル読み込み
 実行前に`README.md`をGitHubプロジェクトに作成してください
 
 ```ts
+  app.on("issues.opened", open_readme);
   async function open_readme(context: Context) {
     const options = context.repo({path: "README.md"});
     const res = (await context.github.repos.getContent(options)).data;
@@ -71,8 +69,4 @@ GitHub上のファイル読み込み
     const params = context.issue({body: template});
     context.github.issues.createComment(params);
   }
-```
-
-```ts
-app.on("issues.opened", open_readme);
 ```
