@@ -8,6 +8,7 @@
 * [[Hello World]]: Probotでの基本的な文法
 * [[Development]]: Probotの開発チュートリアル
 * [[Webhooks]]: GitHubからのイベント取得
+* [[File Read]]: ファイルの読み込み方法
 * [[GitHub API]]: GitHub APIの利用方法
 
 ## 発展
