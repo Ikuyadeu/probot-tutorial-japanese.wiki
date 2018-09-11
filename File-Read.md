@@ -1,10 +1,12 @@
 ローカルファイル読み込み
 
 `index.ts`
-
+ファイルのできるだけ上
 ```ts
 import fs = require("fs-extra");
 ```
+
+他の関数と同様
 
 ```ts
   async function reply_from_bot_repo(context: Context) {
@@ -15,6 +17,8 @@ import fs = require("fs-extra");
 ```
 
 `package.json`
+
+ライブラリ`fs-extra`を利用するために，依存関係を管理する`dependencies`, `devDependencies`項目を以下のように編集してください．
 
 ```json
   "dependencies": {
@@ -32,7 +36,18 @@ import fs = require("fs-extra");
   },
 ```
 
+編集し終わったら端末で
+
+```
+npm install
+```
+
+を実行して，ライブラリのインストールを行います
+
 `ISSUE_REPLY_TEMPLATE.md`
+
+新しく作ってください．
+以下は入力の例です．
 
 ```md
 Hello, This is template reply
@@ -41,6 +56,8 @@ Hello, This is template reply
 GitHub上のファイル読み込み
 
 `index.ts`
+
+実行前に`README.md`をGitHubプロジェクトに作成してください
 
 ```ts
   async function open_readme(context: Context) {
