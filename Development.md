@@ -56,7 +56,22 @@ code .
 
 ここで重要なファイルは`src/index.ts`と`package.json`です．`src/index.ts`にはProbotアプリケーションのコードを記述します．`package.json`には利用する外部のパッケージやモジュールを記述します([詳しい記述サイト](https://qiita.com/dondoko-susumu/items/cf252bd6494412ed7847))．
 
-## GitHub Appの設定
+## 手動でGitHub Appの設定
+
+以下の手順で自動的にGitHub Appの設定を行います．
+
+1. ローカルで`npm run build`, `npm run dev`を実行します．
+1. 次にlocalhost:3000にアクセスします (またはカスタム Glitch URL).
+1. 以下のようなページが見れます: <img width="625" alt="screen shot 2018-09-25 at 10 01 28 pm" src="https://user-images.githubusercontent.com/13410355/46052950-a19e2900-c10e-11e8-9e7e-0c803b8ca35c.png">
+1. **Register a GitHub App** ボタンをクリックします.
+1. 次にapp名を選びます.
+1. GitHub App登録後，アプリケーションのインストールにリダイレクトされます． 同時に， ローカルの`.env`の確認しましょう．リダイレクトで登録された情報が送られているはずです．
+1. テスト用リポジトリにインストールし，webhookを起動させましょう！
+1. 完了です [デバッグ](# デバッグ) でさらにProbot Appについて，勉強し開発しましょう．
+
+GitHub App Manifests--otherwise known as easy app creation--make it simple to generate all the settings necessary for a GitHub App. This process abstracts the [Configuring a GitHub App](#configuring-a-github-app) section. You can learn more about how GitHub App Manifests work and how to change your settings for one via the [GitHub Developer Docs](https://developer.github.com/apps/building-github-apps/creating-github-apps-from-a-manifest/).
+
+## 手動でGitHub Appの設定
 
 アプリケーションを実行するためには，ローカルマシンにwebhooksを配信するようにGitHub Appを設定する必要があります．
 
