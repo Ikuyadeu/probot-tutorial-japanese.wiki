@@ -28,18 +28,7 @@ Let's create a Probot app!
 ? Homepage:
 ? GitHub user or org name: Ikuyadeu
 ? Repository name: my-first-app
-created file: ~/Probot/my-first-app/.env.example
-created file: ~/Probot/my-first-app/.gitignore
-created file: ~/Probot/my-first-app/.travis.yml
-created file: ~/Probot/my-first-app/CODE_OF_CONDUCT.md
-created file: ~/Probot/my-first-app/CONTRIBUTING.md
-created file: ~/Probot/my-first-app/LICENSE
-created file: ~/Probot/my-first-app/README.md
-created file: ~/Probot/my-first-app/package.json
-created file: ~/Probot/my-first-app/tsconfig.json
-created file: ~/Probot/my-first-app/.github/CODEOWNERS
-created file: ~/Probot/my-first-app/test/index.test.js
-created file: ~/Probot/my-first-app/src/index.ts
+created files...
 Finished scaffolding files!
 
 Installing Node dependencies!
